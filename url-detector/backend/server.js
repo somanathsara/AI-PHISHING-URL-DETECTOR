@@ -48,6 +48,13 @@ app.use('/api/admin', dashboardRoutes);
 // --- 404 + error handling (must be last) ---
 app.use(notFound);
 app.use(errorHandler);
+//const cors = require('cors');
+
+app.use(cors({
+  origin: "https://ai-phishing-url-detector-frontend.onrender.com",
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  credentials: true
+}));
 
 const PORT = process.env.PORT || 5000;
 
