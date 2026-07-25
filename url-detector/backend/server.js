@@ -14,7 +14,7 @@ const urlRoutes = require('./routes/urlRoutes');
 const authRoutes = require('./routes/authRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 
-const app = express();
+// const app = express();
 
 // --- Security & parsing middleware ---
 app.use(helmet());
