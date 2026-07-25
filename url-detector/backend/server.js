@@ -1,6 +1,6 @@
 require('dotenv').config();
-const express = require('express');
-const cors = require('cors');
+// const express = require('express');
+// const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
 const mongoSanitize = require('express-mongo-sanitize');
@@ -48,12 +48,13 @@ app.use('/api/admin', dashboardRoutes);
 // --- 404 + error handling (must be last) ---
 app.use(notFound);
 app.use(errorHandler);
-//const cors = require('cors');
-
+const cors = require('cors');
+const express = require('express');
+const app = express();
 app.use(cors({
-  origin: "https://ai-phishing-url-detector-frontend.onrender.com",
-  methods: ["GET", "POST", "PUT", "DELETE"],
-  credentials: true
+  origin: 'https://ai-phishing-url-detector-frontend.onrender.com',
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  credentials: true // only if you're using cookies/auth headers
 }));
 
 const PORT = process.env.PORT || 5000;
