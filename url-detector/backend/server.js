@@ -1,6 +1,6 @@
 require('dotenv').config();
-// const express = require('express');
-// const cors = require('cors');
+const express = require('express');
+const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
 const mongoSanitize = require('express-mongo-sanitize');
@@ -14,19 +14,21 @@ const urlRoutes = require('./routes/urlRoutes');
 const authRoutes = require('./routes/authRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 
-// const app = express();
+const app = express();   // ✅ create app FIRST, before any app.use()
 
 // --- Security & parsing middleware ---
 app.use(helmet());
 app.use(express.json({ limit: '100kb' }));
-app.use(mongoSanitize()); // strips $ / . operators from user input to prevent NoSQL injection
+app.use(mongoSanitize());
 
 const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173')
   .split(',')
   .map((o) => o.trim());
+
 app.use(
   cors({
     origin: allowedOrigins,
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
     credentials: true,
   })
 );
@@ -48,14 +50,6 @@ app.use('/api/admin', dashboardRoutes);
 // --- 404 + error handling (must be last) ---
 app.use(notFound);
 app.use(errorHandler);
-const cors = require('cors');
-const express = require('express');
-const app = express();
-app.use(cors({
-  origin: 'https://ai-phishing-url-detector-frontend.onrender.com',
-  methods: ['GET', 'POST', 'PUT', 'DELETE'],
-  credentials: true // only if you're using cookies/auth headers
-}));
 
 const PORT = process.env.PORT || 5000;
 
